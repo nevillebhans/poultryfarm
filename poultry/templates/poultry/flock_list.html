@@ -1,0 +1,32 @@
+{% extends 'poultry/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>My Flocks</h2>
+    <a href="{% url 'flock_form' %}" class="btn btn-primary mb-3">Add New Flock</a>
+    
+    <div class="row">
+        {% for flock in flocks %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ flock.name }}</h5>
+                    <p class="card-text">
+                        <strong>Breed:</strong> {{ flock.breed }}<br>
+                        <strong>Quantity:</strong> {{ flock.quantity }}<br>
+                        <strong>Start Date:</strong> {{ flock.start_date }}
+                    </p>
+                    <a href="#" class="btn btn-sm btn-info">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                No flocks found. <a href="">Add your first flock</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

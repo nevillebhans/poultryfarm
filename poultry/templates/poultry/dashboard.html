@@ -1,0 +1,135 @@
+{% extends 'poultry/base.html' %}
+
+{% block title %}Dashboard - Poultry Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Dashboard</h1>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">Active Flocks</h5>
+                <h2 class="card-text">{{ total_flocks }} Birds</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Eggs</h5>
+                <h2 class="card-text">{{ total_eggs }} Eggs</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card bg-info text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Sales</h5>
+                <h2 class="card-text">Ksh. {{ total_sales }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card {% if profit > 0 %}bg-warning{% else %}bg-danger{% endif %} text-white">
+            <div class="card-body">
+                <h5 class="card-title">Profit/Loss</h5>
+                <h2 class="card-text">Ksh. {{ profit }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Egg Collections -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Egg Collections</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Flock</th>
+                            <th>Date</th>
+                            <th>Eggs</th>
+                            <th>Broken</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for collection in recent_egg_collections %}
+                        <tr>
+                            <td>{{ collection.flock.name }}</td>
+                            <td>{{ collection.collection_date }}</td>
+                            <td>{{ collection.total_eggs }}</td>
+                            <td>{{ collection.broken_eggs }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Records -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Health Issues</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Flock</th>
+                            <th>Disease</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in recent_health_records %}
+                        <tr>
+                            <td>{{ record.flock.name }}</td>
+                            <td>{{ record.disease }}</td>
+                            <td>
+                                <span class="badge bg-{% if record.severity == 'high' %}danger{% elif record.severity == 'medium' %}warning{% else %}info{% endif %}">
+                                    {{ record.severity|title }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if record.resolved %}
+                                <span class="badge bg-success">Resolved</span>
+                                {% else %}
+                                <span class="badge bg-danger">Active</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Quick Actions -->
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'flock_form' %}" class="btn btn-primary me-2">➕ Add New Flock</a>
+                <a href="" class="btn btn-success me-2">🥚 Record Egg Collection</a>
+                <a href="" class="btn btn-info">📊 View Reports</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
